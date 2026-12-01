@@ -8,7 +8,7 @@ const packageJson = require('../../package.json')
 const { createHelpWindow } = require('../help/help.window.js')
 const { BUILD_CONFIG } = require('../shared/build.config.ts')
 const { isMac } = require('./system.utils.ts')
-const { increaseZoom, decreaseZoom, setZoom } = require('./zoom.service.ts')
+const { increaseZoom, decreaseZoom, resetZoom } = require('./zoom.service.ts')
 
 /**
  * Setup application menu
@@ -73,9 +73,9 @@ function setupMenu() {
 			{ role: 'forceReload' },
 			{ role: 'toggleDevTools' },
 			{ type: 'separator' },
-			{ label: 'Reset Zoom', accelerator: 'CommandOrControl+0', click: (event, browserWindow) => setZoom(browserWindow, 1) },
-			{ label: 'Zoom In', accelerator: 'CommandOrControl+=', click: (event, browserWindow) => increaseZoom(browserWindow) },
-			{ label: 'Zoom Out', accelerator: 'CommandOrControl+-', click: (event, browserWindow) => decreaseZoom(browserWindow) },
+			{ label: 'Reset Zoom', accelerator: 'CommandOrControl+0', click: () => resetZoom() },
+			{ label: 'Zoom In', accelerator: 'CommandOrControl+=', click: () => increaseZoom() },
+			{ label: 'Zoom Out', accelerator: 'CommandOrControl+-', click: () => decreaseZoom() },
 			{ type: 'separator' },
 			{ role: 'togglefullscreen' },
 		],

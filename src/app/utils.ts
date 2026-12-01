@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import type { BrowserWindow } from 'electron'
+import type { BrowserWindow, BrowserWindowConstructorOptions } from 'electron'
 
 import { screen, shell } from 'electron'
-import { APP_ORIGIN } from '../constants.js'
+import { APP_ORIGIN, TITLE_BAR_HEIGHT } from '../constants.js'
 import { BUILD_CONFIG } from '../shared/build.config.ts'
 import { getAppConfig } from './AppConfig.ts'
 import { appData } from './AppData.js'
@@ -55,6 +55,29 @@ export function getScaledWindowMinSize({ minWidth, minHeight }: { minWidth: numb
 		minWidth: width,
 		minHeight: height,
 	}
+}
+
+/**
+ * Get Browser Window options for custom title bar
+ */
+export function getScaledTitleBar() {
+	const zoomFactor = getAppConfig('zoomFactor')
+	return {
+		titleBarStyle: getAppConfig('systemTitleBar') ? 'default' : 'hidden',
+
+		// Windows, Linux
+		titleBarOverlay: {
+			color: '#FFFFFF00',
+			symbolColor: getTitleBarSymbolColor(),
+			height: Math.round(TITLE_BAR_HEIGHT * zoomFactor),
+		},
+
+		// macOS
+		trafficLightPosition: {
+			x: 12, // Aligned with SearchBox in the app navigation, works fine for a general window as well
+			y: Math.round((TITLE_BAR_HEIGHT * zoomFactor - 16) / 2), // 16 is the default traffic light button diameter
+		},
+	} satisfies Partial<BrowserWindowConstructorOptions>
 }
 
 /**

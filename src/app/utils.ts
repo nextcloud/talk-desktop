@@ -6,10 +6,12 @@
 import type { BrowserWindow, BrowserWindowConstructorOptions } from 'electron'
 
 import { screen, shell } from 'electron'
+import os from 'node:os'
 import { APP_ORIGIN, TITLE_BAR_HEIGHT } from '../constants.js'
 import { BUILD_CONFIG } from '../shared/build.config.ts'
 import { getAppConfig } from './AppConfig.ts'
 import { appData } from './AppData.js'
+import { isMac } from './system.utils.ts'
 
 /**
  * Get the scaled window size based on the current zoom factor
@@ -62,6 +64,10 @@ export function getScaledWindowMinSize({ minWidth, minHeight }: { minWidth: numb
  */
 export function getScaledTitleBar() {
 	const zoomFactor = getAppConfig('zoomFactor')
+
+	const isMacTahoeOrNewer = isMac && parseInt(os.release()) >= 25
+	const trafficLightSize = isMacTahoeOrNewer ? 14 : 16
+
 	return {
 		titleBarStyle: getAppConfig('systemTitleBar') ? 'default' : 'hidden',
 
@@ -74,8 +80,8 @@ export function getScaledTitleBar() {
 
 		// macOS
 		trafficLightPosition: {
-			x: 12, // Aligned with SearchBox in the app navigation, works fine for a general window as well
-			y: Math.round((TITLE_BAR_HEIGHT * zoomFactor - 16) / 2), // 16 is the default traffic light button diameter
+			x: Math.round(12 * zoomFactor), // Aligned with SearchBox in the app navigation, works fine for a general window as well
+			y: Math.round((TITLE_BAR_HEIGHT * zoomFactor - trafficLightSize) / 2), // Centered
 		},
 	} satisfies Partial<BrowserWindowConstructorOptions>
 }

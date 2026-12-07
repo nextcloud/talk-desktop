@@ -28,7 +28,7 @@
     "Dismiss" : "Ablehnen",
     "Join call" : "Anruf beitreten",
     "Security warning" : "Sicherheitswarnung",
-    "Warning: potential security risk" : "Warnung: potenzielles Sicherheitsrisiko",
+    "Warning: potential security risk" : "Achtung: potenzielles Sicherheitsrisiko",
     "Connection to {url} is not private." : "Die Verbindung zu {url} ist nicht privat.",
     "Advanced" : "Erweitert",
     "This server could not prove that it is {url}." : "Dieser Server konnte nicht beweisen, dass es sich um {url} handelt.",

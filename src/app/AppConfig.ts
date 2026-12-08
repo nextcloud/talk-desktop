@@ -50,6 +50,11 @@ export type AppConfig = {
 	 */
 	accounts?: string[]
 
+	/**
+	 * Directory of the last saved download, used as the default for the next save dialog
+	 */
+	lastDownloadDirectory?: string
+
 	// ----------------
 	// General settings
 	// ----------------

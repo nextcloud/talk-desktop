@@ -10,7 +10,7 @@ const path = require('node:path')
 const { setupMenu } = require('./app/app.menu.js')
 const { loadAppConfig, getAppConfig, setAppConfig, getAppConfigFilePath } = require('./app/AppConfig.ts')
 const { appData } = require('./app/AppData.js')
-const { registerAppProtocolHandler } = require('./app/appProtocol.ts')
+const { getUserAgent, registerAppProtocolHandler } = require('./app/appProtocol.ts')
 const { verifyCertificate, promptCertificateTrust } = require('./app/certificate.service.ts')
 const { cli } = require('./app/cli.ts')
 const { openChromeWebRtcInternals } = require('./app/dev.utils.ts')
@@ -52,6 +52,8 @@ if (isWindows && process.env.NODE_ENV === 'production') {
 }
 
 enableWindowsCaptureBorder()
+
+app.userAgentFallback = getUserAgent()
 
 /**
  * Handle creating/removing shortcuts on Windows when installing/uninstalling

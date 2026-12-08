@@ -5,7 +5,7 @@
 
 import type { BrowserWindow } from 'electron'
 
-import { Notification, shell } from 'electron'
+import { app, Notification, shell } from 'electron'
 import path from 'node:path'
 
 /**
@@ -59,6 +59,11 @@ export function triggerDownloadUrl(browserWindow: BrowserWindow, url: string, fi
 const notifications: Set<Notification> = new Set()
 
 /**
+ * Directory of the last saved download, used as the default for the next save dialog
+ */
+let lastDownloadDirectory: string | undefined
+
+/**
  * Handle downloads from a browser window to:
  * - show notifications
  * - use suggested filenames
@@ -70,9 +75,16 @@ export function applyDownloadHandler(browserWindow: BrowserWindow) {
 		const suggestedFilename = popDownloadUrlFilenameSuggestion(item.getURL())
 		if (suggestedFilename) {
 			item.setSaveDialogOptions({
-				defaultPath: suggestedFilename,
+				defaultPath: path.join(lastDownloadDirectory ?? app.getPath('downloads'), suggestedFilename),
 			})
 		}
+
+		item.on('updated', () => {
+			const savePath = item.getSavePath()
+			if (savePath) {
+				lastDownloadDirectory = path.dirname(savePath)
+			}
+		})
 
 		item.once('done', (event, state) => {
 			const pathToFile = item.getSavePath()

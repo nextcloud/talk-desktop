@@ -44,7 +44,7 @@ OC.L10N.register(
     "Valid from" : "Gültig ab",
     "Valid until" : "Gültig bis",
     "Fingerprint" : "Fingerabdruck",
-    "Common name" : "Üblicher Name",
+    "Common name" : "Allgemeiner Name",
     "Organizations" : "Organisationen",
     "Organizational units" : "Organisationseinheit",
     "Locality" : "Ort",

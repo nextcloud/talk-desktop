@@ -117,7 +117,7 @@ OC.L10N.register(
     "Today" : "Aujourd’hui",
     "This week" : "Cette semaine",
     "Clear after" : "Effacer après",
-    "Emoji for your status message" : "Emoji pour votre message de statut",
+    "Emoji for your status message" : "Émoji pour votre message de statut",
     "Status message" : "Message de statut",
     "Open in a web browser" : "Ouvrir dans un navigateur",
     "Could not load the file" : "Impossible de charger le fichier",

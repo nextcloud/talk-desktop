@@ -84,7 +84,7 @@ OC.L10N.register(
     "Notifications & Sounds" : "Benachrichtigungen und Töne",
     "Play chat notification sound" : "Ton für Chat-Benachrichtigungen abspielen",
     "Play call notification sound" : "Ton für Anrufbenachrichtigung wiedergeben",
-    "Show call notification popup" : "Popup für Anrufbenachrichtigungen anzeigen",
+    "Show call notification popup" : "Pop-Up für Anrufbenachrichtigungen anzeigen",
     "Also repeat call notification on a secondary speaker" : "Anrufbenachrichtigung auch auf einem Zweitlautsprecher wiederholen",
     "Secondary speaker" : "Zweitlautsprecher",
     "Some changes require a relaunch to take effect" : "Einige Änderungen erfordern einen Neustart, um wirksam zu werden",

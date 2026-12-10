@@ -31,11 +31,13 @@ OC.L10N.register(
     "Reset" : "Restarigi",
     "Update" : "Ĝisdatigi",
     "Report a bug" : "Raporti problemon",
+    "Back" : "Reen",
     "View profile" : "Vidi profilon",
     "Quit" : "Forlasi",
     "Today" : "Hodiaŭ",
     "This week" : "Ĉi semajno",
     "Status message" : "Stato-mesaĝo",
+    "Layout" : "Aranĝo",
     "None" : "Nenio",
     "Busy" : "Okupita",
     "Invisible" : "Nevidebla"

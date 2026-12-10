@@ -37,6 +37,7 @@ OC.L10N.register(
     "Reset" : "Resetuj",
     "Force reload" : "Forsiraj ponovno učitavanje",
     "Report a bug" : "Prijavi grešku",
+    "Back" : "Nazad",
     "View profile" : "Vidi profil",
     "Log out" : "Odjava",
     "Quit" : "Napusti",

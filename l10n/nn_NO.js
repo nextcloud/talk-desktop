@@ -16,6 +16,8 @@ OC.L10N.register(
     "Issues" : "Saker",
     "Done" : "Ferdig",
     "Ok" : "Greitt",
+    "No" : "Nei",
+    "Yes" : "Ja",
     "Never" : "Aldri",
     "Accessibility" : "Tilgjenge",
     "Dyslexia font" : "Dysleksi-skrifttype",

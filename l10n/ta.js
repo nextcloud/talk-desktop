@@ -14,6 +14,7 @@ OC.L10N.register(
     "Ok" : "Ok",
     "No" : "இல்லை",
     "Yes" : "ஆம்",
+    "Accessibility" : "அணுகல்தன்மை",
     "Dyslexia font" : "டிஸ்லெக்ஸியா எழுத்துரு",
     "Update" : "இற்றைப்படுத்தல்",
     "Back" : "பின்னுக்கு",

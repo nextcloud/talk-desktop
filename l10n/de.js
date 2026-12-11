@@ -27,7 +27,7 @@ OC.L10N.register(
     "Cancel" : "Abbrechen",
     "Incoming call" : "Eingehender Anruf",
     "Close" : "Schließen",
-    "Dismiss" : "Abbrechen",
+    "Dismiss" : "Ablehnen",
     "Join call" : "Anruf beitreten",
     "Security warning" : "Sicherheitswarnung",
     "Warning: potential security risk" : "Achtung: Potenzielles Sicherheitsrisiko",

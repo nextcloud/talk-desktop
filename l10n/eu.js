@@ -5,6 +5,7 @@ OC.L10N.register(
     "Invalid server address" : "Zerbitzariaren helbide baliogabea",
     "Nextcloud server not found" : "Ez da Nextcloud zerbitzaria aurkitu",
     "Canceled" : "Utzita",
+    "Login timed out. Please try again." : "Saio-hasieraren denbora-muga gainditu da. Saiatu berriro.",
     "Unexpected error" : "Ustekabeko errorea",
     "Authentication" : "Autentifikazioa",
     "Server address" : "Zerbitzariaren helbidea",

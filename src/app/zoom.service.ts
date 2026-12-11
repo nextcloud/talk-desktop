@@ -1,11 +1,11 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import { BrowserWindow } from 'electron'
 import { TITLE_BAR_HEIGHT, ZOOM_MAX, ZOOM_MIN } from '../constants.js'
-import { onAppConfigChange, setAppConfig } from './AppConfig.ts'
+import { getAppConfig, onAppConfigChange, setAppConfig } from './AppConfig.ts'
 
 /**
  * Electron zoom level factor. scale factor is 1.2 ** level
@@ -13,56 +13,43 @@ import { onAppConfigChange, setAppConfig } from './AppConfig.ts'
 const ELECTRON_ZOOM_LEVEL_FACTOR = 1.2
 
 /**
- * Default Electron zoom level change on hotkey - 0.5 level
+ * Default Electron zoom level change on hotkey - half a level
  */
 const ZOOM_STEP_FACTOR = Math.pow(ELECTRON_ZOOM_LEVEL_FACTOR, 0.5)
 
 /**
- * Set zoom factor for a browser window
+ * Set zoom factor config with range check
  *
- * @param browserWindow - Browser window
- * @param zoom - Zoom factor
+ * @param zoomFactor - Zoom factor
  */
-export function setZoom(browserWindow: BrowserWindow, zoom: number) {
-	if (browserWindow.webContents.getZoomFactor() === zoom) {
-		return
-	}
-
+function setZoomContig(zoomFactor: number) {
 	// Limit zoom level to custom title bar limits
-	if (zoom < ZOOM_MIN || zoom > ZOOM_MAX) {
+	if (zoomFactor < ZOOM_MIN || zoomFactor > ZOOM_MAX) {
 		return
 	}
 
-	browserWindow.webContents.setZoomFactor(zoom)
-	// Resize the title bar to match the new zoom level
-	try {
-		browserWindow.setTitleBarOverlay({
-			height: Math.round(TITLE_BAR_HEIGHT * zoom),
-		})
-	} catch {
-		// This is fine and expected
-		// when the browser window does not have a title bar overlay
-	}
-
-	setAppConfig('zoomFactor', zoom)
+	setAppConfig('zoomFactor', zoomFactor)
 }
 
 /**
  * Increase zoom level
- *
- * @param browserWindow - Browser window
  */
-export function increaseZoom(browserWindow: BrowserWindow) {
-	setZoom(browserWindow, browserWindow.webContents.getZoomFactor() * ZOOM_STEP_FACTOR)
+export function increaseZoom() {
+	setZoomContig(getAppConfig('zoomFactor') * ZOOM_STEP_FACTOR)
 }
 
 /**
  * Decrease zoom level
- *
- * @param browserWindow - Browser window
  */
-export function decreaseZoom(browserWindow: BrowserWindow) {
-	setZoom(browserWindow, browserWindow.webContents.getZoomFactor() / ZOOM_STEP_FACTOR)
+export function decreaseZoom() {
+	setZoomContig(getAppConfig('zoomFactor') / ZOOM_STEP_FACTOR)
+}
+
+/**
+ * Reset zoom level
+ */
+export function resetZoom() {
+	setAppConfig('zoomFactor', undefined)
 }
 
 /**
@@ -73,15 +60,30 @@ export function decreaseZoom(browserWindow: BrowserWindow) {
 export function applyWheelZoom(browserWindow: BrowserWindow) {
 	browserWindow.webContents.on('zoom-changed', (event, zoomDirection) => {
 		if (zoomDirection === 'in') {
-			increaseZoom(browserWindow)
+			increaseZoom()
 		} else {
-			decreaseZoom(browserWindow)
+			decreaseZoom()
 		}
 	})
 }
 
-onAppConfigChange('zoomFactor', (value) => {
+/**
+ * Apply zoom to all windows
+ *
+ * @param zoomFactor - Zoom factor
+ */
+function applyZoom(zoomFactor: number) {
 	for (const browserWindow of BrowserWindow.getAllWindows()) {
-		setZoom(browserWindow, value)
+		browserWindow.webContents.setZoomFactor(zoomFactor)
+
+		try {
+			browserWindow.setTitleBarOverlay({
+				height: Math.round(TITLE_BAR_HEIGHT * zoomFactor),
+			})
+		} catch {
+			// Exception is expected when the browser window does not have a title bar overlay
+		}
 	}
-})
+}
+
+onAppConfigChange('zoomFactor', applyZoom)

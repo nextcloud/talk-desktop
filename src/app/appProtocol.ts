@@ -36,7 +36,6 @@ export const getUserAgent = once(() => {
 		`Electron/${process.versions.electron}`,
 		'Safari/537.36', // Chromium legacy, frozen
 	].filter(Boolean).join(' ')
-	console.log(`User-Agent: ${userAgent}`)
 
 	return userAgent
 })

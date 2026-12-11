@@ -5,6 +5,26 @@
 
 # Changelog
 
+## v2.3.6 - 2026-12-11
+
+### Features
+- Windows: highlight the shared screen or window with a capture border during screen sharing [#2086](https://github.com/nextcloud/talk-desktop/pull/2086)
+
+### Fixes
+- Linux: file download location does not persist [#2108](https://github.com/nextcloud/talk-desktop/pull/2108)
+- Linux/Flatpak: file download location does not default to the Downloads folder [#2108](https://github.com/nextcloud/talk-desktop/pull/2108)
+- Linux/Flatpak: "Download Complete" notification displays sandboxed path [#2078](https://github.com/nextcloud/talk-desktop/pull/2078)
+- Approved untrusted certificate is also accepted for other hostnames [#2080](https://github.com/nextcloud/talk-desktop/pull/2080)
+- Update downloads an outdated version when several releases were published while the app was running [#2067](https://github.com/nextcloud/talk-desktop/pull/2067)
+- Back/forward shortcuts `Alt ←` / `Alt →`, `Cmd [` / `Cmd ]` navigate twice [#2064](https://github.com/nextcloud/talk-desktop/pull/2064)
+- Notifications polling interval stays long after reconnect without `notify_push` [#1975](https://github.com/nextcloud/talk-desktop/pull/1975)
+
+### Changes
+- Update built-in Talk v25.0.8 -> v25.0.9 [#2109](https://github.com/nextcloud/talk-desktop/pull/2109)
+- Adjust User-Agent to include valid app, Chrome, and Electron components [#2084](https://github.com/nextcloud/talk-desktop/pull/2084)
+- Add "Show config file" to the dev menu to open it in the file manager [#2085](https://github.com/nextcloud/talk-desktop/pull/2085)
+- Add Chromium and Electron versions to the diagnosis report [#2066](https://github.com/nextcloud/talk-desktop/pull/2066)
+
 ## v2.3.5 - 2026-11-16
 
 ### Features

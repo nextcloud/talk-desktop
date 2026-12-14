@@ -70,6 +70,12 @@ if (!app.requestSingleInstanceLock()) {
 	app.quit()
 }
 
+// Workaround for https://github.com/electron/electron/issues/52821
+// Requires also removing Electron's "Toggle Full Screen"
+if (isMac) {
+	systemPreferences.removeUserDefault('NSFullScreenMenuItemEverywhere')
+}
+
 ipcMain.on('app:quit', () => app.quit())
 ipcMain.handle('app:getSystemInfo', () => systemInfo)
 ipcMain.handle('app:buildTitle', (event, title) => buildTitle(title))

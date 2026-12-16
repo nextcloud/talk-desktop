@@ -5,7 +5,7 @@
 
 const { app, shell, Menu } = require('electron')
 const packageJson = require('../../package.json')
-const { createHelpWindow } = require('../help/help.window.js')
+const { createHelpWindow } = require('../help/help.window.ts')
 const { BUILD_CONFIG } = require('../shared/build.config.ts')
 const { isMac } = require('./system.utils.ts')
 const { increaseZoom, decreaseZoom, setZoom } = require('./zoom.service.ts')

@@ -590,7 +590,7 @@ module.exports = {
 						{
 							name: 'talk_desktop__window_help',
 							html: './src/help/renderer/help.html',
-							js: './src/help/renderer/help.app.js',
+							js: './src/help/renderer/help.main.ts',
 							preload: {
 								js: './src/preload.js',
 							},

@@ -1,11 +1,10 @@
-/*
+/*!
  * SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import type { Router } from 'vue-router'
 
-import { useTalkHashStore } from '@nextcloud/talk/src/stores/talkHash.js'
 import { isNavigationFailure, NavigationFailureType } from 'vue-router'
 
 /**
@@ -65,85 +64,4 @@ function passDuplicatedNavigationError(error: Error) {
 	if (!isNavigationFailure(error, NavigationFailureType.duplicated)) {
 		throw error
 	}
-}
-
-type TalkHashStoreAdapter = {
-	/** Set Nextcloud Talk hash */
-	setTalkHash: (hash: string) => void
-	/** Listen to Nextcloud Talk update */
-	onUpdate: (callback: (hash: string) => void) => void
-	/** Listen to Nextcloud Talk hash set dirty */
-	onDirty: (callback: () => void) => void
-}
-
-/**
- * Create a Talk hash store adapter
- */
-function createTalkHashStoreAdapter(): TalkHashStoreAdapter {
-	const talkHashStore = useTalkHashStore(getTalkInstance().$pinia)
-
-	let onDirty: Parameters<TalkHashStoreAdapter['onDirty']>[0]
-	let onUpdate: Parameters<TalkHashStoreAdapter['onUpdate']>[0]
-
-	talkHashStore.$onAction(({ name, after }: { name: string, after: (callback: () => void) => void }) => {
-		if (name !== 'setNextcloudTalkHash') {
-			return
-		}
-		after(() => {
-			if (talkHashStore.isNextcloudTalkHashDirty) {
-				onDirty?.()
-			} else {
-				onUpdate?.(talkHashStore.initialNextcloudTalkHash)
-			}
-		})
-	})
-
-	return {
-		setTalkHash: (hash) => talkHashStore.setNextcloudTalkHash(hash),
-		onDirty: (callback) => {
-			onDirty = callback
-		},
-		onUpdate: (callback) => {
-			onUpdate = callback
-		},
-	}
-}
-
-let talkHashStoreAdapter: TalkHashStoreAdapter | null = null
-
-/**
- * Get the Talk hash store adapter singleton
- */
-function getTalkHashStoreAdapter() {
-	if (!talkHashStoreAdapter) {
-		talkHashStoreAdapter = createTalkHashStoreAdapter()
-	}
-	return talkHashStoreAdapter
-}
-
-/**
- * Set the Talk hash
- *
- * @param hash - Talk Hash
- */
-export function setTalkHash(hash: string) {
-	getTalkHashStoreAdapter().setTalkHash(hash)
-}
-
-/**
- * Listen to Talk hash update
- *
- * @param callback - Callback
- */
-export function onTalkHashUpdate(callback: (hash: string) => void) {
-	getTalkHashStoreAdapter().onUpdate(callback)
-}
-
-/**
- * Listen to Talk hash dirty
- *
- * @param callback - Callback
- */
-export function onTalkHashDirty(callback: () => void) {
-	getTalkHashStoreAdapter().onDirty(callback)
 }

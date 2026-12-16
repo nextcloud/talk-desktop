@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
 
 		<NcActionSeparator />
 
-		<NcActionButton closeAfterClick @click="openSettings">
+		<NcActionButton v-if="isTalkInitialized" closeAfterClick @click="openSettings">
 			<template #icon>
 				<IconCogOutline :size="20" />
 			</template>

@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -6,7 +6,6 @@
 import axios from '@nextcloud/axios'
 import { isRTL, register, setLanguage, setLocale } from '@nextcloud/l10n'
 import { appData } from '../app/AppData.js'
-import { refetchAppData } from '../app/appData.service.js'
 import { TITLE_BAR_HEIGHT } from '../constants.js'
 import { getAppConfigValue, initAppConfig } from './appConfig.service.ts'
 import { BUILD_CONFIG } from './build.config.ts'
@@ -257,6 +256,7 @@ function applyDownloadLinkHandler() {
  */
 export async function setupWebPage() {
 	appData.fromJSON(await window.TALK_DESKTOP.getAppData())
+	appData.restoreServerData()
 	await initAppConfig()
 	await applyL10n()
 	setTheming({
@@ -270,19 +270,6 @@ export async function setupWebPage() {
 	applyHeaderHeight()
 	applyAxiosInterceptors()
 	applyDownloadLinkHandler()
-
-	// Re-fetch appData if dirty
-	if (appData.talkHashDirty) {
-		try {
-			await refetchAppData(appData)
-		} catch {
-			// This should never happen
-			// If it does, let's try to relaunch the app
-			window.TALK_DESKTOP.relaunch()
-		}
-		// Re-apply initial state after re-fetch
-		applyInitialState()
-	}
 
 	window.systemInfo = await window.TALK_DESKTOP.getSystemInfo()
 

@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -10,26 +10,20 @@ import { getCapabilities, getCurrentUserData } from '../shared/ocs.service.js'
  * Re-fetch capabilities and userMetadata and update appData
  *
  * @param {import('./AppData.js').appData} appData appData
- * @param {boolean} [persist] Persist after re-fetch
  * @return {Promise<void>}
  * @throws {Error}
  */
-export async function refetchAppData(appData, persist = false) {
+export async function refetchAppData(appData) {
 	const [userMetadata, capabilitiesResponse] = await Promise.all([
 		getCurrentUserData(appData.serverUrl),
 		getCapabilities(appData.serverUrl),
 	])
 	const talkCapabilities = capabilitiesResponse.capabilities.spreed
-	appData.talkHash = null
-	appData.talkHashDirty = false
 	appData.userMetadata = userMetadata
 	appData.capabilities = capabilitiesResponse.capabilities
 	appData.version.nextcloud = capabilitiesResponse.version
 	appData.version.talk = talkCapabilities.version
 	appData.version.desktop = packageJson.version
-	if (persist) {
-		appData.persist()
-	}
 }
 
 /**
@@ -47,12 +41,12 @@ export async function refetchAppDataWithRetry(appData) {
 		 */
 		async function doRefetch() {
 			try {
-				await refetchAppData(appData, true)
+				await refetchAppData(appData)
 				console.debug('AppData re-fetched')
 				return true
 			} catch (error) {
 				if (error.response?.status === 401) {
-					appData.reset().persist()
+					appData.reset()
 					console.debug('AppData credentials are invalid... Resetting')
 					return true
 				}

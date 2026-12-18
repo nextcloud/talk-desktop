@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -180,6 +180,14 @@ const TALK_DESKTOP = {
 	 * @return {Promise<import('./AppData.js').appData>}
 	 */
 	getAppData: () => ipcRenderer.invoke('appData:get'),
+	/**
+	 * Update the session snapshot and report whether the page needs to reload.
+	 *
+	 * @param {object} data - Refreshed server data
+	 * @param {object} previous - Server data used to initialize this page
+	 * @return {Promise<boolean>}
+	 */
+	updateAppData: (data, previous) => ipcRenderer.invoke('appData:update', data, previous),
 	/**
 	 * Initiate the login flow v2 process
 	 *

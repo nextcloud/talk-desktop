@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -31,11 +31,53 @@ export class AppData {
 		desktop: null,
 	}
 
-	talkHash = null
-	talkHashDirty = false
-
 	credentials = null
 	storageKey = 'AppData'
+
+	/**
+	 * Server data cached on the Talk origin, separate from the login credentials.
+	 */
+	get serverData() {
+		return {
+			userMetadata: this.userMetadata,
+			capabilities: this.capabilities,
+			version: this.version,
+		}
+	}
+
+	set serverData({ userMetadata, capabilities, version }) {
+		this.userMetadata = userMetadata
+		this.capabilities = capabilities
+		this.version = version
+	}
+
+	get serverDataKey() {
+		return `AppData:${this.serverUrl}:${this.userMetadata.id}`
+	}
+
+	/**
+	 * Cache refreshed server data for the next launch.
+	 */
+	persistServerData() {
+		localStorage.setItem(this.serverDataKey, JSON.stringify(this.serverData))
+	}
+
+	/**
+	 * Restore the Talk origin's cache over the snapshot from login.
+	 */
+	restoreServerData() {
+		if (!this.credentials) {
+			return
+		}
+		try {
+			const cached = JSON.parse(localStorage.getItem(this.serverDataKey))
+			if (cached) {
+				this.serverData = cached
+			}
+		} catch (error) {
+			console.error('Error on server data restore', error)
+		}
+	}
 
 	/**
 	 * Persist appData to LocalStorage
@@ -74,8 +116,6 @@ export class AppData {
 			capabilities: this.capabilities,
 			version: this.version,
 			credentials: this.credentials,
-			talkHash: this.talkHash,
-			talkHashDirty: this.talkHashDirty,
 		}
 	}
 
@@ -91,31 +131,6 @@ export class AppData {
 		this.capabilities = obj.capabilities
 		this.version = obj.version
 		this.credentials = obj.credentials
-		this.talkHash = obj.talkHash
-		this.talkHashDirty = obj.talkHashDirty
-		return this
-	}
-
-	/**
-	 * Set TalkHash and mark it as dirty if changed
-	 *
-	 * @param {string} hash new hash
-	 * @return {AppData} this
-	 */
-	setTalkHash(hash) {
-		if (this.talkHash && this.talkHash !== hash) {
-			this.talkHashDirty = true
-			this.talkHash = hash
-		}
-		return this
-	}
-
-	/**
-	 * @param {boolean} isDirty is talk hash dirty
-	 * @return {AppData} this
-	 */
-	setTalkHashDirty(isDirty) {
-		this.talkHashDirty = isDirty
 		return this
 	}
 

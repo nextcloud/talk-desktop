@@ -4,25 +4,51 @@
   -->
 
 <script setup lang="ts">
-import { provide, ref } from 'vue'
+import { onMounted, provide, ref } from 'vue'
 import AppWindow from '../../shared/components/AppWindow.vue'
 import TalkWrapper from './TalkWrapper/TalkWrapper.vue'
 import TitleBar from './TitleBar/TitleBar.vue'
-import { useNotificationsStore } from './notifications/notifications.store.js'
+import { appData } from '../../app/AppData.js'
+import { refetchAppDataWithRetry } from '../../app/appData.service.js'
 import { createViewer } from './Viewer/Viewer.js'
 
 const isTalkInitialized = ref(false)
 provide('talk:isInitialized', isTalkInitialized)
 
-useNotificationsStore()
-
 window.OCA.Viewer = createViewer()
+
+const refreshKey = 'talk-desktop:capabilities-refreshed'
+const isAppDataReady = ref(false)
+
+onMounted(async () => {
+	// Reuse the fresh snapshot on the automatic reload, even if capabilities vary per request.
+	if (sessionStorage.getItem(refreshKey)) {
+		sessionStorage.removeItem(refreshKey)
+		isAppDataReady.value = true
+		return
+	}
+
+	const previous = appData.serverData
+	await refetchAppDataWithRetry(appData)
+	if (!appData.credentials) {
+		return
+	}
+
+	const changed = await window.TALK_DESKTOP.updateAppData(appData.serverData, previous)
+	appData.persistServerData()
+	if (changed) {
+		sessionStorage.setItem(refreshKey, 'true')
+		window.location.reload()
+	} else {
+		isAppDataReady.value = true
+	}
+})
 </script>
 
 <template>
 	<AppWindow>
 		<div id="skip-actions" />
 		<TitleBar id="header" />
-		<TalkWrapper @ready="isTalkInitialized = true" />
+		<TalkWrapper v-if="isAppDataReady" @ready="isTalkInitialized = true" />
 	</AppWindow>
 </template>

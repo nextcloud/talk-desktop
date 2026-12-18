@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -20,6 +20,7 @@ const { setupLaunchAtStartup } = require('./app/launchAtStartup.config.ts')
 const { runMigrations } = require('./app/migration.service.ts')
 const { systemInfo, isMac, isWindows, isSameExecution, isSquirrel, relaunchApp } = require('./app/system.utils.ts')
 const { applyTheme } = require('./app/theme.config.ts')
+const { updateAppData } = require('./app/updateAppData.js')
 const { buildTitle, onReadyToShow } = require('./app/utils.ts')
 const { enableWebRequestInterceptor, disableWebRequestInterceptor } = require('./app/webRequestInterceptor.js')
 const { createAuthenticationWindow } = require('./authentication/authentication.window.ts')
@@ -265,6 +266,8 @@ app.whenReady().then(async () => {
 	})
 
 	ipcMain.handle('appData:get', () => appData.toJSON())
+
+	ipcMain.handle('appData:update', (event, data, previous) => updateAppData(appData, data, previous))
 
 	let macDockBounceId
 	ipcMain.on('talk:flashAppIcon', async (event, shouldFlash) => {

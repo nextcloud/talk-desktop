@@ -174,7 +174,7 @@ module.exports = {
 			appleIdPassword: process.env.APPLE_ID_PASSWORD,
 			teamId: process.env.APPLE_TEAM_ID,
 		},
-		windowsSign: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
+		windowsSign: hasWindowsSign && { signWithParams: process.env.WINDOWS_SIGN_PARAMS },
 	},
 
 	makers: [
@@ -210,7 +210,7 @@ module.exports = {
 					banner: path.join(__dirname, 'img/wix-banner.bmp'),
 				},
 			},
-			windowsSign: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
+			windowsSign: hasWindowsSign && { signWithParams: process.env.WINDOWS_SIGN_PARAMS },
 			// A firewall exception must be added for the "C:/Program Files/Nextcloud Talk/app-version/Nextcloud Talk.exe".
 			// Otherwise, a user is prompt to do it on the first call after every upgrade,
 			// And it is only possible from an admin user
@@ -281,7 +281,7 @@ module.exports = {
 			loadingGif: path.join(__dirname, './img/squirrel-install-loading.gif'),
 
 			// Signing
-			signWithParams: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
+			signWithParams: hasWindowsSign && { signWithParams: process.env.WINDOWS_SIGN_PARAMS },
 		}),
 
 		// https://js.electronforge.io/interfaces/_electron_forge_maker_dmg.MakerDMGConfig.html

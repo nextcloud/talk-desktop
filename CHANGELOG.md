@@ -5,6 +5,14 @@
 
 # Changelog
 
+## v2.3.7 - 2026-12-18
+
+### Fixes
+- macOS: double "Toggle Full Screen" menu bar item [#2119](https://github.com/nextcloud/talk-desktop/pull/2119)
+
+### Changes
+- Update built-in Talk v25.0.9 -> v25.0.10 [#2125](https://github.com/nextcloud/talk-desktop/pull/2125)
+
 ## v2.3.6 - 2026-12-11
 
 ### Features

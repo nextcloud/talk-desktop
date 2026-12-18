@@ -1,4 +1,4 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
@@ -90,60 +90,6 @@ function fixArtifactName(artifactPath, platform, arch) {
 	return output
 }
 
-/**
- * Convert signWithParams string to @electron/windows-sign options
- * to fix issues of @electron/windows-sign
- *
- * @param {string} signWithParams - @electron/windows-sign's signWithParams string
- * @return {object} - @electron/windows-sign options
- */
-function signWithParamsToWindowsSignOptions(signWithParams) {
-	// @electron/windows-sign options
-	const windowsSign = {}
-
-	// Split args values without quotes wrap
-	// Otherwise @electron/windows-sign will treat double quotes as part of the value
-	// See: https://github.com/electron/windows-sign/issues/45
-	const parsed = [...signWithParams.matchAll(/(?:([^\s"]+)|"([^"]*)")+/g)].map((matched) => matched[1] || matched[2])
-
-	// @electron/windows-sign has some default options that define signtool params.
-	// Duplicating any param leads to an error in the signtool.
-	// So avoid this, any param that can be defined in options must be set as an option
-	// and removed from params string.
-	// See: https://github.com/electron/windows-sign/issues/46
-	// Note: multiple hashes is not supported
-
-	const extractOption = (param, option) => {
-		const index = parsed.indexOf(param)
-		if (index !== -1) {
-			const withValue = parsed[index + 1] && !parsed[index + 1].startsWith('/')
-			windowsSign[option] = withValue ? parsed[index + 1] : true
-			parsed.splice(index, withValue ? 2 : 1)
-		}
-	}
-
-	extractOption('/a', 'automaticallySelectCertificate')
-	extractOption('/as', 'appendSignature')
-	extractOption('/tr', 'timestampServer')
-	extractOption('/td', 'hashes')
-	extractOption('/t', 'timestampServer')
-	extractOption('/f', 'certificateFile')
-	extractOption('/p', 'certificatePassword')
-	extractOption('/fd', 'hashes')
-	extractOption('/d', 'description')
-	extractOption('/du', 'website')
-	extractOption('/debug', 'debug')
-	if (windowsSign.hashes) {
-		// @electron/window-sign only supports lower case hash
-		windowsSign.hashes = windowsSign.hashes.toLowerCase()
-	}
-
-	// Set parsed to an array to avoid quoting issues
-	windowsSign.signWithParams = parsed
-
-	return windowsSign
-}
-
 const hasMacosSign = !!(process.env.APPLE_ID && process.env.APPLE_ID_PASSWORD && process.env.APPLE_TEAM_ID)
 const hasWindowsSign = !!process.env.WINDOWS_SIGN_PARAMS
 
@@ -228,7 +174,7 @@ module.exports = {
 			appleIdPassword: process.env.APPLE_ID_PASSWORD,
 			teamId: process.env.APPLE_TEAM_ID,
 		},
-		windowsSign: hasWindowsSign && signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS),
+		windowsSign: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
 	},
 
 	makers: [
@@ -264,7 +210,7 @@ module.exports = {
 					banner: path.join(__dirname, 'img/wix-banner.bmp'),
 				},
 			},
-			windowsSign: hasWindowsSign && signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS),
+			windowsSign: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
 			// A firewall exception must be added for the "C:/Program Files/Nextcloud Talk/app-version/Nextcloud Talk.exe".
 			// Otherwise, a user is prompt to do it on the first call after every upgrade,
 			// And it is only possible from an admin user

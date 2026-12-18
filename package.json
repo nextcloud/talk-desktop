@@ -46,6 +46,7 @@
     "ts:check": "vue-tsc --noEmit"
   },
   "overrides": {
+    "@electron/windows-sign": "$@electron/windows-sign",
     "icon-gen": {
       "sharp": "^0.35.0"
     }

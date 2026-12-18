@@ -1,27 +1,33 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2022 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-const { MakerDMG } = require('@electron-forge/maker-dmg')
-const { MakerFlatpak } = require('@electron-forge/maker-flatpak')
-const { MakerSquirrel } = require('@electron-forge/maker-squirrel')
-const { MakerZIP } = require('@electron-forge/maker-zip')
-const { FusesPlugin } = require('@electron-forge/plugin-fuses')
-const { FuseV1Options, FuseVersion } = require('@electron/fuses')
-const cheerio = require('cheerio')
-const mri = require('mri')
-const fs = require('node:fs')
-const path = require('node:path')
-const semver = require('semver')
-const { MakerWix } = require('./build/MakerWix.js')
-const { resolveBuildConfig, resolveTalkPath } = require('./build/resolveBuildConfig.js')
-const packageJSON = require('./package.json')
-const { MIN_REQUIRED_BUILT_IN_TALK_VERSION } = require('./src/constants.js')
+import type { MakerFlatpakConfig } from '@electron-forge/maker-flatpak'
+import type { ForgeConfig } from '@electron-forge/shared-types'
+import type { SignToolOptions } from '@electron/windows-sign'
+import type { MSICreator } from 'electron-wix-msi'
 
-require('dotenv').config()
+import { MakerDMG } from '@electron-forge/maker-dmg'
+import { MakerFlatpak } from '@electron-forge/maker-flatpak'
+import { MakerSquirrel } from '@electron-forge/maker-squirrel'
+import { MakerZIP } from '@electron-forge/maker-zip'
+import { FusesPlugin } from '@electron-forge/plugin-fuses'
+import { FuseV1Options, FuseVersion } from '@electron/fuses'
+import * as cheerio from 'cheerio'
+import { config as loadDotenv } from 'dotenv'
+import mri from 'mri'
+import fs from 'node:fs'
+import path from 'node:path'
+import semver from 'semver'
+import { MakerWix } from './build/MakerWix.js'
+import { resolveBuildConfig, resolveTalkPath } from './build/resolveBuildConfig.js'
+import packageJSON from './package.json'
+import { MIN_REQUIRED_BUILT_IN_TALK_VERSION } from './src/constants.js'
 
-const SUPPORTED_ARCHS = ['x64', 'arm64', 'universal']
+loadDotenv()
+
+const SUPPORTED_ARCHS = ['x64', 'arm64', 'universal'] as const
 const argArch = mri(process.argv).arch
 const systemArch = SUPPORTED_ARCHS.includes(process.arch) ? process.arch : 'x64'
 const TARGET_ARCH = SUPPORTED_ARCHS.includes(argArch) ? argArch : systemArch
@@ -35,23 +41,23 @@ console.info(JSON.stringify(BUILD_CONFIG, null, 2))
 /**
  * Generate the distribution name
  *
- * @param {'darwin'|'linux'|'win32'} platform - Distribution target platform
- * @param {'arm64'|'universal'|'x64'} arch - Distribution target architecture
- * @param {string} ext - File extension
- * @return {string} The distribution name, e.g., Nextcloud.Talk-v1.0.0-macos-x64.dmg
+ * @param platform - Distribution target platform
+ * @param arch - Distribution target architecture
+ * @param ext - File extension
+ * @return The distribution name, e.g., Nextcloud.Talk-v1.0.0-macos-x64.dmg
  * @example Nextcloud.Talk-macos-universal.dmg
  * @example Nextcloud.Talk-linux-x64.flatpak
  * @example Nextcloud.Talk-windows-x64.exe
  * @example Nextcloud.Talk-beta-windows-x64.exe
  */
-function generateDistName(platform, arch, ext) {
+function generateDistName(platform: string, arch: string, ext: string) {
 	// Map technical platform name to user-friendly
-	const platformTitles = {
+	const platformTitles: Record<string, string> = {
 		darwin: 'macos',
 		linux: 'linux',
 		win32: 'windows',
 	}
-	const archTitles = {
+	const archTitles: Record<string, string> = {
 		x64: 'x64',
 		arm64: 'arm64',
 	}
@@ -67,12 +73,12 @@ function generateDistName(platform, arch, ext) {
 /**
  * Move the artifact to the correct location
  *
- * @param {string} artifactPath - The path to the distribution
- * @param {string} platform - platform
- * @param {string} arch - architecture
- * @return {string} - The new path to the distribution
+ * @param artifactPath - The path to the distribution
+ * @param platform - platform
+ * @param arch - architecture
+ * @return - The new path to the distribution
  */
-function fixArtifactName(artifactPath, platform, arch) {
+function fixArtifactName(artifactPath: string, platform: string, arch: string) {
 	const artifactName = path.basename(artifactPath)
 	const ext = path.extname(artifactName)
 
@@ -91,15 +97,15 @@ function fixArtifactName(artifactPath, platform, arch) {
 }
 
 /**
- * Convert signWithParams string to @electron/windows-sign options
- * to fix issues of @electron/windows-sign
+ * Convert signWithParams string to \@electron/windows-sign options
+ * to fix issues of \@electron/windows-sign
  *
- * @param {string} signWithParams - @electron/windows-sign's signWithParams string
- * @return {object} - @electron/windows-sign options
+ * @param signWithParams - \@electron/windows-sign's signWithParams string
+ * @return - \@electron/windows-sign options
  */
-function signWithParamsToWindowsSignOptions(signWithParams) {
+function signWithParamsToWindowsSignOptions(signWithParams: string): SignToolOptions {
 	// @electron/windows-sign options
-	const windowsSign = {}
+	const windowsSign: Record<string, unknown> = {}
 
 	// Split args values without quotes wrap
 	// Otherwise @electron/windows-sign will treat double quotes as part of the value
@@ -113,7 +119,7 @@ function signWithParamsToWindowsSignOptions(signWithParams) {
 	// See: https://github.com/electron/windows-sign/issues/46
 	// Note: multiple hashes is not supported
 
-	const extractOption = (param, option) => {
+	const extractOption = (param: string, option: keyof SignToolOptions | 'appendSignature') => {
 		const index = parsed.indexOf(param)
 		if (index !== -1) {
 			const withValue = parsed[index + 1] && !parsed[index + 1].startsWith('/')
@@ -133,7 +139,7 @@ function signWithParamsToWindowsSignOptions(signWithParams) {
 	extractOption('/d', 'description')
 	extractOption('/du', 'website')
 	extractOption('/debug', 'debug')
-	if (windowsSign.hashes) {
+	if (typeof windowsSign.hashes === 'string') {
 		// @electron/window-sign only supports lower case hash
 		windowsSign.hashes = windowsSign.hashes.toLowerCase()
 	}
@@ -141,23 +147,33 @@ function signWithParamsToWindowsSignOptions(signWithParams) {
 	// Set parsed to an array to avoid quoting issues
 	windowsSign.signWithParams = parsed
 
-	return windowsSign
+	return windowsSign as unknown as SignToolOptions
 }
 
 const hasMacosSign = !!(process.env.APPLE_ID && process.env.APPLE_ID_PASSWORD && process.env.APPLE_TEAM_ID)
 const hasWindowsSign = !!process.env.WINDOWS_SIGN_PARAMS
 
-let talkPackageJson
+let talkPackageJson: {
+	name: string
+	version: string
+}
 
-module.exports = {
+// Upstream MakerFlatpakConfigOptions type is outdated/incorrect
+type FlatpakConfigOptions = Omit<NonNullable<MakerFlatpakConfig['options']>, 'files' | 'icon' | 'categories'> & {
+	files?: [string, string][]
+	icon?: string | Record<string, string>
+	categories?: string[]
+}
+
+export default {
 	hooks: {
-		generateAssets() {
+		async generateAssets() {
 			if (!fs.existsSync(TALK_PATH)) {
 				throw new Error(`Path does not exist TALK_PATH=${TALK_PATH}`)
 			}
 
 			try {
-				talkPackageJson = require(path.join(TALK_PATH, 'package.json'))
+				talkPackageJson = JSON.parse(fs.readFileSync(path.join(TALK_PATH, 'package.json'), 'utf8')) as typeof talkPackageJson
 			} catch {
 				throw new Error(`No Nextcloud Talk (spreed repository) has been found in TALK_PATH=${TALK_PATH}`)
 			}
@@ -175,15 +191,15 @@ module.exports = {
 			}
 		},
 
-		postStart() {
+		async postStart() {
 			console.log(`Started with built-in Nextcloud Talk v${talkPackageJson.version} on path: ${TALK_PATH}`)
 		},
 
-		postPackage() {
+		async postPackage() {
 			console.log(`Packaged with built-in Nextcloud Talk v${talkPackageJson.version} on path: ${TALK_PATH}`)
 		},
 
-		postMake(config, makeResults) {
+		async postMake(config, makeResults) {
 			// All makers have different output paths, incl. folder structure, and filenames.
 			// In most of them, there is no option to specify or override it.
 			// Hotfix: manually move files to the correct location.
@@ -207,7 +223,7 @@ module.exports = {
 	packagerConfig: {
 		// Common
 		name: BUILD_CONFIG.applicationName,
-		icon: path.join(__dirname, './img/icons/icon'),
+		icon: path.join(import.meta.dirname, './img/icons/icon'),
 		appCopyright: BUILD_CONFIG.copyright,
 		asar: true,
 
@@ -221,14 +237,16 @@ module.exports = {
 		darwinDarkModeSupport: true,
 		// https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/LaunchServicesKeys.html#//apple_ref/doc/uid/TP40009250-SW8
 		appCategoryType: 'public.app-category.business',
-		extendInfo: path.join(__dirname, './resources/macos/entitlements.plist'),
-		osxSign: hasMacosSign && {},
-		osxNotarize: hasMacosSign && {
-			appleId: process.env.APPLE_ID,
-			appleIdPassword: process.env.APPLE_ID_PASSWORD,
-			teamId: process.env.APPLE_TEAM_ID,
-		},
-		windowsSign: hasWindowsSign && signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS),
+		extendInfo: path.join(import.meta.dirname, './resources/macos/entitlements.plist'),
+		osxSign: hasMacosSign ? {} : undefined,
+		osxNotarize: hasMacosSign
+			? {
+					appleId: process.env.APPLE_ID!,
+					appleIdPassword: process.env.APPLE_ID_PASSWORD!,
+					teamId: process.env.APPLE_TEAM_ID!,
+				}
+			: undefined,
+		windowsSign: hasWindowsSign ? signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS!) : undefined,
 	},
 
 	makers: [
@@ -248,7 +266,7 @@ module.exports = {
 			description: BUILD_CONFIG.applicationName,
 			exe: `${BUILD_CONFIG.applicationName}.exe`,
 			name: BUILD_CONFIG.applicationName,
-			icon: path.join(__dirname, 'img/icons/icon.ico'),
+			icon: path.join(import.meta.dirname, 'img/icons/icon.ico'),
 			manufacturer: BUILD_CONFIG.companyName,
 			shortName: BUILD_CONFIG.applicationNameSanitized,
 			upgradeCode: BUILD_CONFIG.winUpgradeCode,
@@ -260,11 +278,11 @@ module.exports = {
 			version: packageJSON.version,
 			ui: {
 				images: {
-					background: path.join(__dirname, 'img/wix-background.bmp'),
-					banner: path.join(__dirname, 'img/wix-banner.bmp'),
+					background: path.join(import.meta.dirname, 'img/wix-background.bmp'),
+					banner: path.join(import.meta.dirname, 'img/wix-banner.bmp'),
 				},
 			},
-			windowsSign: hasWindowsSign && signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS),
+			windowsSign: hasWindowsSign ? signWithParamsToWindowsSignOptions(process.env.WINDOWS_SIGN_PARAMS!) : undefined,
 			// A firewall exception must be added for the "C:/Program Files/Nextcloud Talk/app-version/Nextcloud Talk.exe".
 			// Otherwise, a user is prompt to do it on the first call after every upgrade,
 			// And it is only possible from an admin user
@@ -278,8 +296,10 @@ module.exports = {
 			// For testing (pwsh):
 			// (Get-NetFirewallRule -DisplayName "Nextcloud Talk" | Get-NetFirewallApplicationFilter).Program
 			extensions: ['WixFirewallExtension'],
-			async beforeCreate(creator) {
+			async beforeCreate(creator: MSICreator) {
+				// @ts-expect-error -- createWxs is a private method
 				const originalCreateWxs = creator.createWxs.bind(creator)
+				// @ts-expect-error -- createWxs is a private method
 				creator.createWxs = async function() {
 					const wxs = await originalCreateWxs()
 
@@ -328,25 +348,22 @@ module.exports = {
 			description: BUILD_CONFIG.description,
 
 			// Icons
-			setupIcon: path.join(__dirname, './img/icons/icon.ico'),
+			setupIcon: path.join(import.meta.dirname, './img/icons/icon.ico'),
 			iconUrl: 'https://raw.githubusercontent.com/nextcloud/talk-desktop/refs/heads/main/img/icons/icon.ico',
 
 			// Install/Update Loading
-			loadingGif: path.join(__dirname, './img/squirrel-install-loading.gif'),
+			loadingGif: path.join(import.meta.dirname, './img/squirrel-install-loading.gif'),
 
 			// Signing
-			signWithParams: hasWindowsSign && process.env.WINDOWS_SIGN_PARAMS,
+			signWithParams: hasWindowsSign ? process.env.WINDOWS_SIGN_PARAMS : undefined,
 		}),
 
 		// https://js.electronforge.io/interfaces/_electron_forge_maker_dmg.MakerDMGConfig.html
 		BUILD_CONFIG.macosDmg && new MakerDMG({
-			icon: path.join(__dirname, 'img/icons/icon.icns'),
-			background: path.join(__dirname, 'img/dmg-background.png'),
-			// https://github.com/LinusU/node-appdmg?tab=readme-ov-file#specification
-			additionalDMGOptions: {
-				// Background does not work when the title has spaces or special characters
-				title: BUILD_CONFIG.applicationNameSanitized,
-			},
+			icon: path.join(import.meta.dirname, 'img/icons/icon.icns'),
+			background: path.join(import.meta.dirname, 'img/dmg-background.png'),
+			// Background does not work when the title has spaces or special characters
+			title: BUILD_CONFIG.applicationNameSanitized,
 		}),
 
 		// https://js.electronforge.io/classes/_electron_forge_maker_flatpak.MakerFlatpak-1.html
@@ -363,7 +380,7 @@ module.exports = {
 				branch: 'stable',
 				// https://specifications.freedesktop.org/icon-theme-spec/latest/
 				icon: {
-					scalable: path.resolve(__dirname, 'img/talk-icon-rounded-spaced.svg'),
+					scalable: path.resolve(import.meta.dirname, 'img/talk-icon-rounded-spaced.svg'),
 				},
 				// https://specifications.freedesktop.org/menu-spec/latest/category-registry.html
 				categories: [
@@ -534,7 +551,7 @@ module.exports = {
 					// Not needed, since org.electronjs.Electron2.BaseApp@23.08 it uses a portal
 					// '--talk-name=org.freedesktop.Notifications',
 				],
-			},
+			} satisfies FlatpakConfigOptions as unknown as MakerFlatpakConfig['options'],
 		}),
 
 		BUILD_CONFIG.linuxZip && new MakerZIP({}, ['linux']),
@@ -633,4 +650,4 @@ module.exports = {
 			[FuseV1Options.GrantFileProtocolExtraPrivileges]: false,
 		}),
 	],
-}
+} satisfies ForgeConfig

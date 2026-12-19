@@ -1,6 +1,6 @@
 {
 	"extends": "@vue/tsconfig/tsconfig.json",
-	"include": ["src/**/*.ts", "src/**/*.vue", "build/BuildConfig.types.ts", "forge.config.ts"],
+	"include": ["src/**/*.ts", "src/**/*.vue", "build/BuildConfig.types.ts", "build/MakerWix.ts", "forge.config.ts"],
 	"compilerOptions": {
 		"allowImportingTsExtensions": true,
 		"allowJs": true,

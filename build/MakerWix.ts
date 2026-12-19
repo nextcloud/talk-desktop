@@ -4,19 +4,28 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later and MIT
  */
 
-const { getNameFromAuthor } = require('@electron-forge/core-utils')
-const { MakerBase } = require('@electron-forge/maker-base')
-const { sign } = require('@electron/windows-sign')
-const { MSICreator } = require('electron-wix-msi')
-const path = require('node:path')
-const { styleText } = require('node:util')
-const semver = require('semver')
+import type { MakerOptions } from '@electron-forge/maker-base'
+import type { MakerWixConfig as UpstreamMakerWixConfig } from '@electron-forge/maker-wix'
+import type { ForgePlatform } from '@electron-forge/shared-types'
+
+import { getNameFromAuthor } from '@electron-forge/core-utils'
+import { MakerBase } from '@electron-forge/maker-base'
+import { sign } from '@electron/windows-sign'
+import { MSICreator } from 'electron-wix-msi'
+import path from 'node:path'
+import { styleText } from 'node:util'
+import semver from 'semver'
+
+type MakerWixConfig = Omit<UpstreamMakerWixConfig, 'arch'> & {
+	arch?: NonNullable<UpstreamMakerWixConfig['arch']> | 'arm64'
+}
 
 /**
+ * Check whether the architecture is supported by WiX
  *
- * @param arch
+ * @param arch - Target architecture
  */
-function isValidWixArch(arch) {
+function isValidWixArch(arch: string): arch is NonNullable<MakerWixConfig['arch']> {
 	// Upstream: https://github.com/electron/forge/pull/4471
 
 	// arm64 is not officially supported by electron-wix-msi
@@ -26,12 +35,12 @@ function isValidWixArch(arch) {
 	return ['x64', 'ia64', 'x86', 'arm64'].includes(arch)
 }
 
-class MakerWix extends MakerBase {
+export class MakerWix extends MakerBase<MakerWixConfig> {
 	name = 'wix'
 
-	defaultPlatforms = ['win32']
+	defaultPlatforms: ForgePlatform[] = ['win32']
 
-	isSupportedOnCurrentPlatform() {
+	isSupportedOnCurrentPlatform(): boolean {
 		return process.platform === 'win32'
 	}
 
@@ -41,7 +50,7 @@ class MakerWix extends MakerBase {
 		targetArch,
 		packageJSON,
 		appName,
-	}) {
+	}: MakerOptions): Promise<string[]> {
 		const outPath = path.resolve(makeDir, `wix/${targetArch}`)
 		await this.ensureDirectory(outPath)
 
@@ -71,6 +80,7 @@ class MakerWix extends MakerBase {
 			version,
 			manufacturer: getNameFromAuthor(packageJSON.author),
 			exe: `${appName}.exe`,
+			// @ts-expect-error -- arm64 is not officially supported by electron-wix-msi, see isValidWixArch
 			arch: targetArch,
 			...this.config,
 			appDirectory: dir,
@@ -117,5 +127,3 @@ class MakerWix extends MakerBase {
 		return [msiFile]
 	}
 }
-
-module.exports = { MakerWix }

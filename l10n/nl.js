@@ -152,7 +152,7 @@ OC.L10N.register(
     "Invisible" : "Onzichtbaar",
     "Offline" : "Offline",
     "Unknown status" : "Onbekende status",
-    "You missed a call from {user}" : "Je miste een oproep van {user}",
-    "You missed a group call in {call}" : "Je miste een groepsoproep in {call}"
+    "You missed a call from {user}" : "Je hebt een oproep van {user} gemist",
+    "You missed a group call in {call}" : "Je hebt een groepsoproep in {call} gemist"
 },
 "nplurals=2; plural=(n != 1);");

@@ -41,11 +41,11 @@ const { isDevMode } = useDevMode()
 
 			<div class="spacer" />
 
-			<div v-if="isDevMode" class="title-bar__item" data-theme-dark>
+			<div v-if="isDevMode" class="title-bar__item">
 				<DevMenu />
 			</div>
 
-			<div class="title-bar__item title-bar__main-menu-container" data-theme-dark>
+			<div class="title-bar__item">
 				<MainMenu />
 			</div>
 
@@ -81,9 +81,14 @@ const { isDevMode } = useDevMode()
 }
 
 .title-bar__item {
-	width: var(--header-height); /* Make it square */
+	width: var(--header-height); /* Make it a square */
 	display: flex;
 	justify-content: center;
+
+	/* Increase the trigger button size to fill the title bar except for 4px paddings */
+	/* Aligns NcAction's popover with the title bar with 4px distance */
+	/* TODO: instead, either add distance prop to NcActions or decrease the title bar size to 34px + 4px * 2 */
+	--default-clickable-area: 38px;
 }
 
 .title-bar__title {
@@ -104,12 +109,5 @@ const { isDevMode } = useDevMode()
 	flex: 1 0 auto;
 	height: 100%;
 	-webkit-app-region: drag;
-}
-
-.title-bar__main-menu-container {
-	/* Increase the trigger button size to fill the title bar except for 4px paddings */
-	/* Aligns NcAction's popover with the title bar with 4px distance */
-	/* TODO: instead, either add distance prop to NcActions or decrease the title bar size to 34px + 4px * 2 */
-	--default-clickable-area: 38px;
 }
 </style>

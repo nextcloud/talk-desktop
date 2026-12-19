@@ -58,6 +58,7 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 
 <template>
 	<NcActions
+		class="user-menu"
 		aria-label="Settings menu"
 		variant="tertiary-no-background"
 		container="body"
@@ -87,7 +88,9 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 				:modelValue="userStatus?.status === status"
 				@click="handleUserStatusChange(status)">
 				<template #icon>
-					<NcUserStatusIcon :status="status" />
+					<span class="user-menu__icon">
+						<NcUserStatusIcon :status="status" />
+					</span>
 				</template>
 				{{ userStatusTranslations[status] }}
 			</NcActionButton>
@@ -95,6 +98,7 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 
 		<template v-else>
 			<NcActionLink
+				class="user-menu__link"
 				:href="userProfileLink"
 				target="_blank"
 				:name="user['display-name']"
@@ -105,12 +109,15 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 			<NcActionSeparator />
 
 			<NcActionLink
+				class="user-menu__link"
 				:href="serverUrl"
 				target="_blank"
 				:name="theming.name"
 				closeAfterClick>
 				<template #icon>
-					<AccountFavicon :size="20" />
+					<span class="user-menu__icon">
+						<AccountFavicon :size="20" />
+					</span>
 				</template>
 				{{ serverUrlShort }}
 			</NcActionLink>
@@ -120,13 +127,15 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 			<template v-if="userStatus">
 				<NcActionButton isMenu @click="userStatusSubMenuOpen = true">
 					<template #icon>
-						<NcUserStatusIcon :status="userStatus.status" />
+						<span class="user-menu__icon">
+							<NcUserStatusIcon :status="userStatus.status" />
+						</span>
 					</template>
 					{{ userStatusTranslations[userStatus.status] }}
 				</NcActionButton>
 				<NcActionButton key="custom-status" closeAfterClick @click="isUserStatusDialogOpen = true">
 					<template #icon>
-						<span v-if="userStatus.icon" style="font-size: 20px">
+						<span v-if="userStatus.icon" class="user-menu__icon user-menu__status-emoji">
 							{{ userStatus.icon }}
 						</span>
 						<IconEmoticonOutline v-else :size="20" />
@@ -159,5 +168,38 @@ function handleUserStatusChange(status: UserStatusStatusType) {
 </template>
 
 <style scoped>
-/* */
+.user-menu__link {
+	/* NcActionLink misses description prop like NcActionButton */
+	/* TODO: fix upstream */
+	:deep(.action-link__longtext) {
+		font-size: var(--font-size-small);
+		line-height: var(--default-line-height);
+		color: var(--color-text-maxcontrast);
+	}
+
+	/* NcActionLink renders a <br> after the block name, which adds an extra empty line */
+	/* TODO: fix upstream */
+	:deep(br) {
+		display: none;
+	}
+
+	/* Legacy server styles invert images in action menus on dark theme */
+	/* TODO: fix upstream */
+	:deep(.action-link img) {
+		filter: none;
+	}
+}
+
+/* NcAction* only aligns .material-design-icon */
+.user-menu__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--default-clickable-area);
+	height: var(--default-clickable-area);
+}
+
+.user-menu__status-emoji {
+	font-size: 20px;
+}
 </style>

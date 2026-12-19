@@ -102,7 +102,7 @@
     "esbuild-loader": "^4.5.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "icon-gen": "^5.0.0",
+    "icon-gen": "^6.0.0",
     "mini-css-extract-plugin": "^2.10.2",
     "node-loader": "^2.1.0",
     "node-polyfill-webpack-plugin": "4.0.0",

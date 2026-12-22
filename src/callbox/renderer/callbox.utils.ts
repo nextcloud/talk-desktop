@@ -6,7 +6,6 @@
 import type { HowlOptions } from 'howler'
 import type { UserStatusPrivate } from '../../talk/renderer/UserStatus/userStatus.types.ts'
 
-import { generateFilePath } from '@nextcloud/router'
 import { Howl } from 'howler'
 import { getAppConfigValue } from '../../shared/appConfig.service.ts'
 import { browserStorage } from '../../shared/browserStorage.service.ts'
@@ -28,7 +27,7 @@ export function playRingtone() {
 	}
 
 	const howlPayload: HowlOptions = {
-		src: [generateFilePath('notifications', 'img', 'talk.ogg')],
+		src: [new URL('../../shared/assets/sounds/talk.ogg', import.meta.url).href],
 		html5: true, // to access HTMLAudioElement property 'sinkId'
 		volume: 0.5,
 		loop: true,

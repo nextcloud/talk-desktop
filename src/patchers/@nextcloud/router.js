@@ -32,9 +32,6 @@ export function generateFilePath(app, type, file) {
 		if (requiresByExt[ext]) {
 			return requiresByExt[ext]()
 		}
-	} else if (app === 'notifications' && ext === '.ogg') {
-		// For now, notifications' sounds are just a copy of the Notifications app sounds
-		return require(`../../../sounds/${filename}.ogg`)
 	}
 
 	return _generateFilePath(app, type, file)

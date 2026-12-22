@@ -260,6 +260,20 @@ const webpackRendererConfig = {
 			chunkFilename: 'talk_desktop__dist/chunks/[name].css',
 			ignoreOrder: true,
 		}),
+
+		// @electron-forge/plugin-webpack adds those dependencies as external
+		// It does not work anymore: since Electron 45 they are removed from sandboxed preload
+		// Workaround - adjust the plugin options with a custom plugin
+		// Upstream fix: https://github.com/electron/forge/pull/4489
+		{
+			apply(compiler) {
+				for (const plugin of compiler.options.plugins) {
+					if (plugin instanceof compiler.webpack.ExternalsPlugin && Array.isArray(plugin.externals)) {
+						plugin.externals = plugin.externals.filter((name) => !['events', 'timers', 'url'].includes(name))
+					}
+				}
+			},
+		},
 	],
 }
 

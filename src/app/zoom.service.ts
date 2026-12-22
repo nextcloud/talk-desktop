@@ -4,8 +4,10 @@
  */
 
 import { BrowserWindow } from 'electron'
-import { TITLE_BAR_HEIGHT, ZOOM_MAX, ZOOM_MIN } from '../constants.js'
+import { ZOOM_MAX, ZOOM_MIN } from '../constants.js'
 import { getAppConfig, onAppConfigChange, setAppConfig } from './AppConfig.ts'
+import { isMac } from './system.utils.ts'
+import { getScaledTitleBar } from './utils.ts'
 
 /**
  * Electron zoom level factor. scale factor is 1.2 ** level
@@ -76,12 +78,24 @@ function applyZoom(zoomFactor: number) {
 	for (const browserWindow of BrowserWindow.getAllWindows()) {
 		browserWindow.webContents.setZoomFactor(zoomFactor)
 
-		try {
-			browserWindow.setTitleBarOverlay({
-				height: Math.round(TITLE_BAR_HEIGHT * zoomFactor),
-			})
-		} catch {
-			// Exception is expected when the browser window does not have a title bar overlay
+		if (isMac) {
+			const hasCustomButtonPosition = !!browserWindow.getWindowButtonPosition()
+			if (hasCustomButtonPosition) {
+				browserWindow.setWindowButtonPosition(getScaledTitleBar().trafficLightPosition)
+			}
+		} else {
+			try {
+				browserWindow.setTitleBarOverlay({
+					height: getScaledTitleBar().titleBarOverlay.height,
+				})
+			} catch (error) {
+				if (error instanceof TypeError && error.message === 'Titlebar overlay is not enabled') {
+					// There is no method to check whether a window has custom title bar with overlay
+					// Exception is expected when there is no one
+				} else {
+					throw error
+				}
+			}
 		}
 	}
 }

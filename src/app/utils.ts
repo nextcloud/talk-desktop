@@ -3,13 +3,15 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import type { BrowserWindow } from 'electron'
+import type { BrowserWindow, BrowserWindowConstructorOptions } from 'electron'
 
 import { screen, shell } from 'electron'
-import { APP_ORIGIN } from '../constants.js'
+import os from 'node:os'
+import { APP_ORIGIN, TITLE_BAR_HEIGHT } from '../constants.js'
 import { BUILD_CONFIG } from '../shared/build.config.ts'
 import { getAppConfig } from './AppConfig.ts'
 import { appData } from './AppData.js'
+import { isMac } from './system.utils.ts'
 
 /**
  * Get the scaled window size based on the current zoom factor
@@ -55,6 +57,33 @@ export function getScaledWindowMinSize({ minWidth, minHeight }: { minWidth: numb
 		minWidth: width,
 		minHeight: height,
 	}
+}
+
+/**
+ * Get Browser Window options for custom title bar
+ */
+export function getScaledTitleBar() {
+	const zoomFactor = getAppConfig('zoomFactor')
+
+	const isMacTahoeOrNewer = isMac && parseInt(os.release()) >= 25
+	const trafficLightSize = isMacTahoeOrNewer ? 14 : 16
+
+	return {
+		titleBarStyle: getAppConfig('systemTitleBar') ? 'default' : 'hidden',
+
+		// Windows, Linux
+		titleBarOverlay: {
+			color: '#FFFFFF00',
+			symbolColor: getTitleBarSymbolColor(),
+			height: Math.round(TITLE_BAR_HEIGHT * zoomFactor),
+		},
+
+		// macOS
+		trafficLightPosition: {
+			x: Math.round(12 * zoomFactor), // Aligned with SearchBox in the app navigation, works fine for a general window as well
+			y: Math.round((TITLE_BAR_HEIGHT * zoomFactor - trafficLightSize) / 2), // Centered
+		},
+	} satisfies Partial<BrowserWindowConstructorOptions>
 }
 
 /**

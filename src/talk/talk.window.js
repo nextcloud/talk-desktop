@@ -10,9 +10,8 @@ const { applyBackForwardNavigation } = require('../app/applyBackForwardNavigatio
 const { applyContextMenu } = require('../app/applyContextMenu.js')
 const { applyDownloadHandler } = require('../app/downloads.ts')
 const { applyExternalLinkHandler } = require('../app/externalLinkHandlers.ts')
-const { getScaledWindowMinSize, getScaledWindowSize, applyZoom, buildTitle, getWindowUrl, getTitleBarSymbolColor } = require('../app/utils.ts')
+const { getScaledTitleBar, getScaledWindowMinSize, getScaledWindowSize, applyZoom, buildTitle, getWindowUrl } = require('../app/utils.ts')
 const { applyWheelZoom } = require('../app/zoom.service.ts')
-const { TITLE_BAR_HEIGHT } = require('../constants.js')
 const { BUILD_CONFIG } = require('../shared/build.config.ts')
 const { getBrowserWindowIcon } = require('../shared/icons.utils.js')
 
@@ -35,17 +34,7 @@ function createTalkWindow() {
 			zoomFactor,
 		},
 		icon: getBrowserWindowIcon(),
-		titleBarStyle: getAppConfig('systemTitleBar') ? 'default' : 'hidden',
-		titleBarOverlay: {
-			color: '#FFFFFF00',
-			symbolColor: getTitleBarSymbolColor(),
-			height: Math.round(TITLE_BAR_HEIGHT * zoomFactor),
-		},
-		// Position of the top left corner of the traffic light on Mac
-		trafficLightPosition: {
-			x: 12, // In line with SearchBox
-			y: Math.round((TITLE_BAR_HEIGHT * zoomFactor - 16) / 2), // 16 is the default traffic light button diameter
-		},
+		...getScaledTitleBar(),
 	}
 
 	const window = new BrowserWindow({

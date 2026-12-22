@@ -13,7 +13,6 @@
 import { emit } from '@nextcloud/event-bus'
 import { t } from '@nextcloud/l10n'
 import { listen } from '@nextcloud/notify_push'
-import { generateFilePath } from '@nextcloud/router'
 import { Howl } from 'howler'
 import { computed } from 'vue'
 import { appData } from '../../../app/AppData.js'
@@ -145,7 +144,7 @@ export function createNotificationStore() {
 		}
 
 		const sound = new Howl({
-			src: [generateFilePath('notifications', 'img', 'notification.ogg')],
+			src: [new URL('../../../shared/assets/sounds/notification.ogg', import.meta.url).href],
 			volume: 0.5,
 		})
 		sound.play()

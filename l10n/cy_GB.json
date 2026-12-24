@@ -18,9 +18,11 @@
     "Accessibility" : "Hygyrchedd",
     "Dyslexia font" : "Ffont dyslecsia",
     "Update" : "Diweddaru",
+    "Back" : "Nôl",
     "Quit" : "Gadael",
     "Today" : "Heddiw",
     "This week" : "Wythnos yma",
+    "Layout" : "Cynllun",
     "None" : "Dim",
     "Busy" : "Prysur"
 },"pluralForm" :"nplurals=4; plural=(n==1) ? 0 : (n==2) ? 1 : (n != 8 && n != 11) ? 2 : 3;"

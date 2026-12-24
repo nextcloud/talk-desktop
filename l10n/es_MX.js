@@ -21,6 +21,8 @@ OC.L10N.register(
     "License" : "Licencia",
     "Issues" : "Temas",
     "Done" : "Terminado",
+    "No" : "No",
+    "Yes" : "Sí",
     "Stable" : "Estable",
     "Beta" : "Beta",
     "Update channel" : "Canal de actualizaciones",

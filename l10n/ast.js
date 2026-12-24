@@ -53,6 +53,7 @@ OC.L10N.register(
     "This week" : "Esta selmana",
     "Emoji for your status message" : "Fustaxes pa los mensaxes d'estáu",
     "Status message" : "Mensaxe del estáu",
+    "Layout" : "Distribución",
     "Share screen" : "Compartir pantalla",
     "None" : "Nada",
     "Application" : "Aplicación",

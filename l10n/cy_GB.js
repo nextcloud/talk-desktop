@@ -20,9 +20,11 @@ OC.L10N.register(
     "Accessibility" : "Hygyrchedd",
     "Dyslexia font" : "Ffont dyslecsia",
     "Update" : "Diweddaru",
+    "Back" : "Nôl",
     "Quit" : "Gadael",
     "Today" : "Heddiw",
     "This week" : "Wythnos yma",
+    "Layout" : "Cynllun",
     "None" : "Dim",
     "Busy" : "Prysur"
 },

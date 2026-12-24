@@ -19,6 +19,7 @@ OC.L10N.register(
     "Issues" : "Çështjet",
     "Done" : "U bë",
     "Ok" : "Në rregull",
+    "No" : "Jo",
     "Yes" : "Po",
     "Always" : "Përherë",
     "Never" : "Kurrë",

@@ -21,6 +21,7 @@ OC.L10N.register(
     "Dyslexia font" : "Font za disleksičare",
     "Reset" : "Poništi",
     "Update" : "Ažuriraj",
+    "Back" : "Nazad",
     "Today" : "Danas",
     "Layout" : "Raspored",
     "Compact" : "Kompaktno",

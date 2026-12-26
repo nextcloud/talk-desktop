@@ -9,13 +9,17 @@
     "Dismiss" : "Dimitter",
     "Valid until" : "Valide usque",
     "Done" : "Preste",
+    "No" : "No",
+    "Yes" : "Si",
     "Never" : "Nunquam",
     "Reset" : "Re-fixar",
     "Menu" : "Menu",
     "Update" : "Actualisation",
     "Report a bug" : "Reportar un defecto",
+    "Back" : "Retro",
     "Today" : "Hodie",
     "This week" : "Iste septimana",
+    "Layout" : "Disposition",
     "None" : "Nulle",
     "Invisible" : "Invisibile"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

@@ -46,6 +46,7 @@ OC.L10N.register(
     "This week" : "Tuần này",
     "Emoji for your status message" : "Biểu tượng cảm xúc cho thông báo trạng thái của bạn",
     "Status message" : "Thông báo trạng thái",
+    "Layout" : "Bố cục",
     "Share screen" : "Chia sẽ màn hình",
     "None" : "Không có",
     "Online" : "Trực tuyến",

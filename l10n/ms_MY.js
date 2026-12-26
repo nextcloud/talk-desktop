@@ -27,6 +27,7 @@ OC.L10N.register(
     "Log out" : "Log keluar",
     "Quit" : "Berhenti",
     "Today" : "Hari ini",
+    "Layout" : "Susun atur",
     "None" : "Tiada",
     "Online" : "Dalam talian",
     "Away" : "Tiada di tempat",

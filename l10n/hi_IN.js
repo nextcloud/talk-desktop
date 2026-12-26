@@ -25,6 +25,7 @@ OC.L10N.register(
     "Back" : "वापस",
     "Log out" : "लॉग आउट करें",
     "Today" : "आज",
+    "Layout" : "लेआउट",
     "None" : "कोई नहीं",
     "Online" : "ऑनलाइन",
     "Away" : "दूर",

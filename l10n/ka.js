@@ -51,6 +51,7 @@ OC.L10N.register(
     "Today" : "დღეს",
     "This week" : "This week",
     "Status message" : "Status message",
+    "Compact" : "Compact",
     "None" : "None",
     "Application" : "Application",
     "Online" : "Online",

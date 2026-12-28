@@ -44,6 +44,7 @@ OC.L10N.register(
     "Today" : "Uèi",
     "This week" : "Aquesta setmana",
     "Status message" : "Messatge d’estat",
+    "Compact" : "Compact",
     "None" : "Cap",
     "Online" : "En linha",
     "Away" : "Absent",

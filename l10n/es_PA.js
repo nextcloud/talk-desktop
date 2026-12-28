@@ -11,6 +11,7 @@ OC.L10N.register(
     "Join call" : "Unirse a la llamada",
     "Security warning" : "Advertencia de seguridad",
     "Valid until" : "Válido hasta",
+    "Copied" : "Copied",
     "About" : "Acerca de",
     "License" : "Licencia",
     "Issues" : "Temas",
@@ -30,6 +31,7 @@ OC.L10N.register(
     "Today" : "Hoy",
     "This week" : "Esta semana",
     "Layout" : "Disposición",
+    "Compact" : "Compact",
     "Share screen" : "Compartir la pantalla",
     "None" : "Ninguno",
     "Invisible" : "Invisible"

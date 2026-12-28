@@ -12,6 +12,7 @@ OC.L10N.register(
     "Advanced" : "Napredno",
     "Valid until" : "Validno do",
     "Copy" : "Kopiraj",
+    "Copied" : "Copied",
     "Issues" : "Problemi",
     "Done" : "Gotovo",
     "Ok" : "Ok",

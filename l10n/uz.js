@@ -16,6 +16,7 @@ OC.L10N.register(
     "Advanced" : "Kengaytirilgan",
     "Proceed" : "Davom etish",
     "Copy" : "Nusxalash",
+    "Copied" : "Copied",
     "About" : "About",
     "License" : "Litsenziya",
     "Issues" : "Muammolar",

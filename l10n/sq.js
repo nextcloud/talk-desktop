@@ -14,6 +14,7 @@ OC.L10N.register(
     "Advanced" : "Të avancuara",
     "Valid until" : "E vlefshme deri më",
     "Copy" : "Kopjoni",
+    "Copied" : "Copied",
     "About" : "Rreth",
     "License" : "Liçenca",
     "Issues" : "Çështjet",

@@ -6,6 +6,7 @@ OC.L10N.register(
     "Cancel" : "Cancelar",
     "Close" : "Zarrar",
     "Dismiss" : "Dismiss",
+    "Copied" : "Copied",
     "Done" : "Feito",
     "No" : "No",
     "Yes" : "Si",
@@ -14,6 +15,7 @@ OC.L10N.register(
     "Dyslexia font" : "Fuent de dislexia",
     "Back" : "Ta zaga",
     "Today" : "Hue",
+    "Compact" : "Compact",
     "None" : "Denguno"
 },
 "nplurals=2; plural=(n != 1);");

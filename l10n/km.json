@@ -7,6 +7,7 @@
     "Close" : "បិទ",
     "Dismiss" : "Dismiss",
     "Advanced" : "កម្រិត​ខ្ពស់",
+    "Copied" : "Copied",
     "Ok" : "ព្រម",
     "No" : "ទេ",
     "Yes" : "បាទ ឬចាស",
@@ -17,6 +18,7 @@
     "Update" : "ធ្វើ​បច្ចុប្បន្នភាព",
     "Quit" : "ចាក់ចេញ",
     "Today" : "ថ្ងៃ​នេះ",
+    "Compact" : "Compact",
     "None" : "គ្មាន"
 },"pluralForm" :"nplurals=1; plural=0;"
 }

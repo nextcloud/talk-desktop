@@ -7,12 +7,14 @@ OC.L10N.register(
     "Close" : "بند ",
     "Dismiss" : "Dismiss",
     "Advanced" : "ایڈوانسڈ",
+    "Copied" : "Copied",
     "Ok" : "اوکے",
     "No" : "نہیں",
     "Yes" : "ہاں",
     "Accessibility" : "رسائی ",
     "Dyslexia font" : "ڈیسلیکسیا کا فونٹ",
     "Reset" : "ری سیٹ",
-    "Today" : "آج"
+    "Today" : "آج",
+    "Compact" : "Compact"
 },
 "nplurals=2; plural=(n != 1);");

@@ -4,6 +4,7 @@
     "Cancel" : "Cancelar",
     "Close" : "Zarrar",
     "Dismiss" : "Dismiss",
+    "Copied" : "Copied",
     "Done" : "Feito",
     "No" : "No",
     "Yes" : "Si",
@@ -12,6 +13,7 @@
     "Dyslexia font" : "Fuent de dislexia",
     "Back" : "Ta zaga",
     "Today" : "Hue",
+    "Compact" : "Compact",
     "None" : "Denguno"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

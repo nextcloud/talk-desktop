@@ -1,0 +1,11 @@
+{ "translations": {
+    "Log in" : "Log in",
+    "Open in browser" : "Open in browser",
+    "Cancel" : "Cancel",
+    "Close" : "Close",
+    "Dismiss" : "Dismiss",
+    "Copied" : "Copied",
+    "Today" : "आज",
+    "Compact" : "Compact"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

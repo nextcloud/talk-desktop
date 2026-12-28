@@ -9,6 +9,7 @@ OC.L10N.register(
     "Close" : "Cau",
     "Dismiss" : "Dismiss",
     "Advanced" : "Uwch",
+    "Copied" : "Copied",
     "About" : "Ynglyn â",
     "License" : "Trwydded",
     "Issues" : "Materion",
@@ -25,6 +26,7 @@ OC.L10N.register(
     "Today" : "Heddiw",
     "This week" : "Wythnos yma",
     "Layout" : "Cynllun",
+    "Compact" : "Compact",
     "None" : "Dim",
     "Busy" : "Prysur"
 },

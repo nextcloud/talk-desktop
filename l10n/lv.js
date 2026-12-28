@@ -16,6 +16,7 @@ OC.L10N.register(
     "Advanced" : "Paplašināti",
     "Valid until" : "Derīgs līdz",
     "Copy" : "Kopēt",
+    "Copied" : "Copied",
     "License" : "Licence",
     "Issues" : "Pieteikumi",
     "Done" : "Pabeigts",

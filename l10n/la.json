@@ -1,0 +1,13 @@
+{ "translations": {
+    "Log in" : "Log in",
+    "Open in browser" : "Open in browser",
+    "Cancel" : "Cancel",
+    "Close" : "Close",
+    "Dismiss" : "Dismiss",
+    "Copied" : "Copied",
+    "Accessibility" : "Aditus",
+    "Dyslexia font" : "Dyslexia fons",
+    "Today" : "Hodie",
+    "Compact" : "Compact"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

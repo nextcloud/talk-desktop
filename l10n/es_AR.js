@@ -13,6 +13,7 @@ OC.L10N.register(
     "Advanced" : "Avanzado",
     "Valid until" : "Válido hasta",
     "Copy" : "Copiar",
+    "Copied" : "Copied",
     "License" : "Licencia",
     "Issues" : "Temas",
     "Done" : "Terminado",

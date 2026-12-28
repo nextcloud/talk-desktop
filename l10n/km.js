@@ -9,6 +9,7 @@ OC.L10N.register(
     "Close" : "បិទ",
     "Dismiss" : "Dismiss",
     "Advanced" : "កម្រិត​ខ្ពស់",
+    "Copied" : "Copied",
     "Ok" : "ព្រម",
     "No" : "ទេ",
     "Yes" : "បាទ ឬចាស",
@@ -19,6 +20,7 @@ OC.L10N.register(
     "Update" : "ធ្វើ​បច្ចុប្បន្នភាព",
     "Quit" : "ចាក់ចេញ",
     "Today" : "ថ្ងៃ​នេះ",
+    "Compact" : "Compact",
     "None" : "គ្មាន"
 },
 "nplurals=1; plural=0;");

@@ -89,6 +89,7 @@ OC.L10N.register(
     "Open in a web browser" : "브라우저에서 열기",
     "Could not load the file" : "파일을 불러올 수 없음",
     "Layout" : "레이아웃",
+    "Compact" : "Compact",
     "Copy content" : "내용 복사",
     "Read-only text file content" : "읽기 전용 텍스트 파일 내용",
     "The file is empty" : "파일이 비어 있음",

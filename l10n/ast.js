@@ -54,6 +54,7 @@ OC.L10N.register(
     "Emoji for your status message" : "Fustaxes pa los mensaxes d'estáu",
     "Status message" : "Mensaxe del estáu",
     "Layout" : "Distribución",
+    "Compact" : "Compact",
     "Share screen" : "Compartir pantalla",
     "None" : "Nada",
     "Application" : "Aplicación",

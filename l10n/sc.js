@@ -47,6 +47,7 @@ OC.L10N.register(
     "Don't clear" : "Non nche ddu lìmpies",
     "Today" : "Oe ",
     "Status message" : "Messàgiu de istadu",
+    "Compact" : "Compact",
     "None" : "Perunu",
     "Away" : "Ausente",
     "Busy" : "Impinnadu",

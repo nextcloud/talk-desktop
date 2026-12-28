@@ -12,6 +12,7 @@ OC.L10N.register(
     "Security warning" : "Tryggingsåtvaring",
     "Advanced" : "Avansert",
     "Copy" : "Kopier",
+    "Copied" : "Copied",
     "License" : "Lisens",
     "Issues" : "Saker",
     "Done" : "Ferdig",

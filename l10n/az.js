@@ -12,6 +12,7 @@ OC.L10N.register(
     "Advanced" : "İrəliləmiş",
     "Valid until" : "Vaxtadək keçərlidir",
     "Copy" : "Kopyala",
+    "Copied" : "Copied",
     "License" : "Lisenziya",
     "Done" : "Edildi",
     "Ok" : "Oldu",
@@ -31,6 +32,7 @@ OC.L10N.register(
     "Back" : "Geri",
     "Quit" : "Çıx",
     "Today" : "Bu gün",
+    "Compact" : "Compact",
     "None" : "Heç bir",
     "Invisible" : "Görünməz"
 },

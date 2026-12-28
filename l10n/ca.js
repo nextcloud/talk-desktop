@@ -80,7 +80,7 @@ OC.L10N.register(
     "Accessibility" : "Accessibilitat",
     "High contrast" : "Contrast alt",
     "Dyslexia font" : "Lletra per a la dislèxia",
-    "Use OpenDyslexic font, created to help with some symptoms of dyslexia" : "Utilitza el tipus de lletra OpenDyslexic, creat per a ajudar amb alguns símptomes de la dislèxia",
+    "Use OpenDyslexic font, created to help with some symptoms of dyslexia" : "Utilitza la lletra OpenDyslexic, creada per a alleujar alguns símptomes de la dislèxia",
     "Notifications & Sounds" : "Notificacions i sons",
     "Play chat notification sound" : "Reprodueix un so per a les notificacions de xat",
     "Play call notification sound" : "Reprodueix un so per a les notificacions de trucada",

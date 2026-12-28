@@ -13,6 +13,7 @@ OC.L10N.register(
     "Security warning" : "Sekureca averto",
     "Advanced" : "Progresinta",
     "Valid until" : "Valida ĝis",
+    "Copied" : "Copied",
     "License" : "Permesilo",
     "Done" : "Farita",
     "Ok" : "Bone",
@@ -38,6 +39,7 @@ OC.L10N.register(
     "This week" : "Ĉi semajno",
     "Status message" : "Stato-mesaĝo",
     "Layout" : "Aranĝo",
+    "Compact" : "Compact",
     "None" : "Nenio",
     "Busy" : "Okupita",
     "Invisible" : "Nevidebla"

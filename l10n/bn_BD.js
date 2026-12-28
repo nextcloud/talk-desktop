@@ -9,6 +9,7 @@ OC.L10N.register(
     "Close" : "বন্ধ",
     "Dismiss" : "Dismiss",
     "Advanced" : "সুচারু",
+    "Copied" : "Copied",
     "Done" : "শেষ হলো",
     "Ok" : "তথাস্তু",
     "No" : "না",
@@ -23,6 +24,7 @@ OC.L10N.register(
     "Update" : "পরিবর্ধন",
     "Quit" : "বন্ধ",
     "Today" : "আজ",
+    "Compact" : "Compact",
     "None" : "কোনটিই নয়"
 },
 "nplurals=2; plural=(n != 1);");

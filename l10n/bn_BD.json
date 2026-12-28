@@ -7,6 +7,7 @@
     "Close" : "বন্ধ",
     "Dismiss" : "Dismiss",
     "Advanced" : "সুচারু",
+    "Copied" : "Copied",
     "Done" : "শেষ হলো",
     "Ok" : "তথাস্তু",
     "No" : "না",
@@ -21,6 +22,7 @@
     "Update" : "পরিবর্ধন",
     "Quit" : "বন্ধ",
     "Today" : "আজ",
+    "Compact" : "Compact",
     "None" : "কোনটিই নয়"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

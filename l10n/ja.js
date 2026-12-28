@@ -61,6 +61,7 @@ OC.L10N.register(
     "Emoji for your status message" : "あなたのステータスメッセージに絵文字を",
     "Status message" : "状態メッセージ",
     "Layout" : "レーアウト",
+    "Compact" : "Compact",
     "Share screen" : "画面共有",
     "None" : "なし",
     "Application" : "アプリケーション",

@@ -12,6 +12,7 @@ OC.L10N.register(
     "Security warning" : "Advertencia de seguridad",
     "Advanced" : "Avanzado",
     "Valid until" : "Válido hasta",
+    "Copied" : "Copied",
     "About" : "Acerca",
     "License" : "Licencia",
     "Issues" : "Temas",
@@ -34,6 +35,7 @@ OC.L10N.register(
     "This week" : "Esta semana",
     "Status message" : "Mensaje de estado",
     "Layout" : "Disposición",
+    "Compact" : "Compact",
     "Share screen" : "Compartir la pantalla",
     "None" : "Ninguno",
     "Invisible" : "Invisible"

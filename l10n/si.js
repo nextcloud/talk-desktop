@@ -11,6 +11,7 @@ OC.L10N.register(
     "Dismiss" : "Dismiss",
     "Security warning" : "ආරක්ෂක අනතුරු ඇඟවීම",
     "Country" : "රට",
+    "Copied" : "Copied",
     "About" : "පිළිබඳ",
     "License" : "බලපත්‍රය",
     "No" : "නැහැ",
@@ -23,6 +24,7 @@ OC.L10N.register(
     "Quit" : "ඉවත් වන්න",
     "Today" : "අද",
     "This week" : "මෙම සතිය",
+    "Compact" : "Compact",
     "Busy" : "කාර්යබහුලයි"
 },
 "nplurals=2; plural=(n != 1);");

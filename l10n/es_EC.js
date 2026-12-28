@@ -56,6 +56,7 @@ OC.L10N.register(
     "Emoji for your status message" : "Emoji para tu mensaje de estado",
     "Status message" : "Mensaje de estado",
     "Layout" : "Diseño",
+    "Compact" : "Compact",
     "Share screen" : "Compartir la pantalla",
     "None" : "Ninguno",
     "Application" : "Aplicación",

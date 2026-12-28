@@ -10,6 +10,7 @@ OC.L10N.register(
     "Close" : "Clauder",
     "Dismiss" : "Dimitter",
     "Valid until" : "Valide usque",
+    "Copied" : "Copied",
     "Done" : "Preste",
     "No" : "No",
     "Yes" : "Si",
@@ -22,6 +23,7 @@ OC.L10N.register(
     "Today" : "Hodie",
     "This week" : "Iste septimana",
     "Layout" : "Disposition",
+    "Compact" : "Compact",
     "None" : "Nulle",
     "Invisible" : "Invisibile"
 },

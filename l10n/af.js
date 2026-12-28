@@ -9,6 +9,7 @@ OC.L10N.register(
     "Security warning" : "Sekuriteitswaarskuwing",
     "Advanced" : "Gevorderd",
     "Valid until" : "Geldig tot",
+    "Copied" : "Copied",
     "About" : "Aangaande",
     "License" : "Lisensie",
     "No" : "Nee",
@@ -25,6 +26,7 @@ OC.L10N.register(
     "Don't clear" : "Moenie wis nie",
     "This week" : "Vandeesweek",
     "Layout" : "Uitleg",
+    "Compact" : "Compact",
     "None" : "Geen",
     "Invisible" : "Onsigbaar"
 },

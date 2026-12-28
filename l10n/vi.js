@@ -47,6 +47,7 @@ OC.L10N.register(
     "Emoji for your status message" : "Biểu tượng cảm xúc cho thông báo trạng thái của bạn",
     "Status message" : "Thông báo trạng thái",
     "Layout" : "Bố cục",
+    "Compact" : "Compact",
     "Share screen" : "Chia sẽ màn hình",
     "None" : "Không có",
     "Online" : "Trực tuyến",

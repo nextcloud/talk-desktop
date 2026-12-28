@@ -10,6 +10,7 @@
     "Advanced" : "İrəliləmiş",
     "Valid until" : "Vaxtadək keçərlidir",
     "Copy" : "Kopyala",
+    "Copied" : "Copied",
     "License" : "Lisenziya",
     "Done" : "Edildi",
     "Ok" : "Oldu",
@@ -29,6 +30,7 @@
     "Back" : "Geri",
     "Quit" : "Çıx",
     "Today" : "Bu gün",
+    "Compact" : "Compact",
     "None" : "Heç bir",
     "Invisible" : "Görünməz"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

@@ -20,6 +20,7 @@ OC.L10N.register(
     "Back" : "பின்னுக்கு",
     "Quit" : "விலகுக",
     "Today" : "இன்று",
+    "Compact" : "Compact",
     "None" : "ஒன்றுமில்லை"
 },
 "nplurals=2; plural=(n != 1);");

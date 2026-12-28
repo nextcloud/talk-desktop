@@ -12,6 +12,7 @@ OC.L10N.register(
     "Security warning" : "გაფრთხილება უსაფრთხოების შესახებ",
     "Advanced" : "მოწინავე",
     "Valid until" : "ვარგისია",
+    "Copied" : "Copied",
     "About" : "ჩვენს შესახებ",
     "License" : "ლიცენზია",
     "Issues" : "პრობლემები",
@@ -30,6 +31,7 @@ OC.L10N.register(
     "Quit" : "გამოსვლა",
     "Today" : "დღეს",
     "This week" : "ამ კვირაში",
+    "Compact" : "Compact",
     "Share screen" : "ეკრანის გაზიარება",
     "None" : "არც ერთი",
     "Invisible" : "უჩინარი"

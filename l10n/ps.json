@@ -1,0 +1,12 @@
+{ "translations": {
+    "Log in" : "Log in",
+    "Open in browser" : "Open in browser",
+    "Copy link" : "لېنک کاپي کول",
+    "Cancel" : "پرېښودل",
+    "Close" : "بندول",
+    "Dismiss" : "Dismiss",
+    "Copied" : "Copied",
+    "Today" : "نن",
+    "Compact" : "Compact"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

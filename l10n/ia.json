@@ -8,6 +8,7 @@
     "Close" : "Clauder",
     "Dismiss" : "Dimitter",
     "Valid until" : "Valide usque",
+    "Copied" : "Copied",
     "Done" : "Preste",
     "No" : "No",
     "Yes" : "Si",
@@ -20,6 +21,7 @@
     "Today" : "Hodie",
     "This week" : "Iste septimana",
     "Layout" : "Disposition",
+    "Compact" : "Compact",
     "None" : "Nulle",
     "Invisible" : "Invisibile"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

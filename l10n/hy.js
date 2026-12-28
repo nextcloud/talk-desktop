@@ -10,6 +10,7 @@ OC.L10N.register(
     "Dismiss" : "Dismiss",
     "Security warning" : "Անվտանգության զգուշացում",
     "Copy" : "Պատճենել",
+    "Copied" : "Copied",
     "About" : "Մասին",
     "License" : "լիցենզիա",
     "Issues" : "հայց",
@@ -21,6 +22,7 @@ OC.L10N.register(
     "Dyslexia font" : "Դիքսլեքսիկ տառատեսակ",
     "Update" : "Թարմացնել",
     "Today" : "Այսօր",
-    "This week" : "այս շաբաթ"
+    "This week" : "այս շաբաթ",
+    "Compact" : "Compact"
 },
 "nplurals=2; plural=(n != 1);");

@@ -33,6 +33,7 @@ OC.L10N.register(
     "Today" : "Hoy",
     "This week" : "Esta semana",
     "Layout" : "Disposición",
+    "Compact" : "Compact",
     "Share screen" : "Compartir la pantalla",
     "None" : "Ninguno",
     "Invisible" : "Invisible"

@@ -102,6 +102,9 @@ ipcMain.handle('app:update:check', async () => await checkForUpdate({ forceReque
 ipcMain.handle('app:getDesktopCapturerSources', async () => {
 	// macOS 10.15 Catalina or higher requires consent for screen access
 	if (isMac && systemPreferences.getMediaAccessStatus('screen') !== 'granted') {
+		// macOS only lists the app in the Screen Recording settings after it has requested access.
+		// Requesting sources triggers the access request and rejects while access is not granted.
+		await desktopCapturer.getSources({ types: ['screen'] }).catch(() => {})
 		// Open System Preferences to allow screen recording
 		await shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture')
 		// We cannot detect that the user has granted access, so return no sources

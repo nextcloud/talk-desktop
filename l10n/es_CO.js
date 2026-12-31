@@ -24,6 +24,7 @@ OC.L10N.register(
     "Dark" : "Oscuro",
     "Accessibility" : "Accesibilidad",
     "Dyslexia font" : "Ayuda para disléxicos",
+    "Loading …" : "Cargando …",
     "Reset" : "Reiniciar",
     "Menu" : "Menú",
     "Update" : "Actualizar",

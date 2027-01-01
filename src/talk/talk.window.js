@@ -12,6 +12,7 @@ const { applyDownloadHandler } = require('../app/downloads.ts')
 const { applyExternalLinkHandler } = require('../app/externalLinkHandlers.ts')
 const { getScaledTitleBar, getScaledWindowMinSize, getScaledWindowSize, applyZoom, buildTitle, getWindowUrl } = require('../app/utils.ts')
 const { applyWheelZoom } = require('../app/zoom.service.ts')
+const { applyScreenAccessRestart, takeCallRouteToRestore } = require('../screensharing/screenAccessRestart.service.ts')
 const { BUILD_CONFIG } = require('../shared/build.config.ts')
 const { getBrowserWindowIcon } = require('../shared/icons.utils.js')
 
@@ -72,10 +73,11 @@ function createTalkWindow() {
 	applyWheelZoom(window)
 	applyZoom(window)
 	applyBackForwardNavigation(window)
+	applyScreenAccessRestart(window)
 
 	setupTray(window)
 
-	window.loadURL(getWindowUrl('talk') + '#/apps/spreed')
+	window.loadURL(getWindowUrl('talk') + '#' + (takeCallRouteToRestore() ?? '/apps/spreed'))
 
 	return window
 }

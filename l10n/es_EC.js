@@ -35,6 +35,7 @@ OC.L10N.register(
     "Accessibility" : "Accesibilidad",
     "Dyslexia font" : "Fuente dislexia",
     "Restart" : "Reiniciar",
+    "Loading …" : "Cargando …",
     "Zoom" : "Zoom",
     "Zoom out" : "Alejar",
     "Zoom in" : "Acerca",
